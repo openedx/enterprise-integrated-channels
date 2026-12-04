@@ -14,6 +14,17 @@ Change Log
 Unreleased
 **********
 
+* feat: register as an Open edX plugin, so that openedx-platform can stop depending on this package
+
+  * The eight ``channel_integrations`` apps are registered as LMS plugin apps, and the plugin injects
+    its own URLs into the LMS, still gated on ``ENABLE_ENTERPRISE_INTEGRATION``. openedx-platform
+    used to hardcode both.
+  * While ``ENABLE_LEGACY_INTEGRATED_CHANNELS`` is on (the default), the ``cornerstone/``,
+    ``canvas/`` and ``blackboard/`` URLs are not mounted. edx-enterprise's legacy URLs for the same
+    paths have always shadowed them, so nothing changes for existing deployments.
+  * This release must not be installed into a platform which still hardcodes these apps: Django
+    will refuse to start, because they would be installed twice.
+
 0.4.0 – 2026-11-16
 ******************
 

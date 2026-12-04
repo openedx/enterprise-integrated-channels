@@ -9,6 +9,18 @@ class IntegratedChannelConfig(AppConfig):
     """
     Configuration for the Enterprise Integrated Channel Django application.
     """
+
+    # Registers this app as an Open edX plugin, so that the LMS installs it and mounts
+    # our URLs whenever this package is installed. See the entry points in pyproject.toml.
+    plugin_app = {
+        "url_config": {
+            "lms.djangoapp": {
+                # No namespace: these URLs have always been reversed by their bare names.
+                "namespace": "",
+                "relative_path": "plugin_urls",
+            },
+        },
+    }
     name = 'channel_integrations.integrated_channel'
     verbose_name = "Enterprise Integrated Channels (Experimental)"
     label = 'channel_integration'

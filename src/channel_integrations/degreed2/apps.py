@@ -10,6 +10,10 @@ class Degreed2Config(AppConfig):
     """
     Configuration for the Enterprise Integrated Channel Degreed2 Django application.
     """
+
+    # Registers this app as an Open edX plugin, so that the LMS installs it
+    # whenever this package is installed. See the entry points in pyproject.toml.
+    plugin_app: dict = {}
     name = 'channel_integrations.degreed2'
     verbose_name = "Enterprise Degreed2 Integration (Experimental)"
     oauth_api_path = "/oauth/token"

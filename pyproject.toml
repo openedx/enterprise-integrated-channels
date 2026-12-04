@@ -57,6 +57,16 @@ dependencies = [
     "snowflake-connector-python>=4.0.0,<5.0.0",
 ]
 
+[project.entry-points."lms.djangoapp"]
+"channel_integrations.integrated_channel" = "channel_integrations.integrated_channel.apps:IntegratedChannelConfig"
+"channel_integrations.degreed2" = "channel_integrations.degreed2.apps:Degreed2Config"
+"channel_integrations.sap_success_factors" = "channel_integrations.sap_success_factors.apps:SAPSuccessFactorsConfig"
+"channel_integrations.cornerstone" = "channel_integrations.cornerstone.apps:CornerstoneConfig"
+"channel_integrations.xapi" = "channel_integrations.xapi.apps:XAPIConfig"
+"channel_integrations.blackboard" = "channel_integrations.blackboard.apps:BlackboardConfig"
+"channel_integrations.canvas" = "channel_integrations.canvas.apps:CanvasConfig"
+"channel_integrations.moodle" = "channel_integrations.moodle.apps:MoodleConfig"
+
 [project.urls]
 Homepage = "https://github.com/openedx/enterprise-integrated-channels"
 Repository = "https://github.com/openedx/enterprise-integrated-channels"
